@@ -1,0 +1,587 @@
+{
+  "id": "3458764660222619714",
+  "status": "Created",
+  "title": "slice: Item List",
+  "context": "TODO",
+  "sliceType": "STATE_VIEW",
+  "commands": [],
+  "events": [],
+  "readmodels": [
+    {
+      "id": "3458764660222619728",
+      "tags": [],
+      "elementContext": "INTERNAL",
+      "modelContext": "TODO",
+      "context": "INTERNAL",
+      "slice": "slice: Item List",
+      "title": "Items List",
+      "fields": [
+        {
+          "name": "itemId",
+          "type": "UUID",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": true
+        },
+        {
+          "name": "listId",
+          "type": "String",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": true,
+          "technicalAttribute": true
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        }
+      ],
+      "type": "READMODEL",
+      "description": "",
+      "aggregate": "todo list",
+      "aggregateDependencies": [
+        "todo list"
+      ],
+      "dependencies": [
+        {
+          "id": "3458764660222619758",
+          "type": "OUTBOUND",
+          "title": "screen",
+          "elementType": "SCREEN"
+        },
+        {
+          "id": "3458764660222619721",
+          "type": "INBOUND",
+          "title": "Item deleted",
+          "elementType": "EVENT"
+        },
+        {
+          "id": "3458764660222619720",
+          "type": "INBOUND",
+          "title": "Item closed",
+          "elementType": "EVENT"
+        },
+        {
+          "id": "3458764660222619719",
+          "type": "INBOUND",
+          "title": "Item added",
+          "elementType": "EVENT"
+        }
+      ],
+      "listElement": true,
+      "createsAggregate": false,
+      "triggers": [],
+      "sketched": false,
+      "prototype": {
+        "activeByDefault": false
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "3458764660222619758",
+      "tags": [],
+      "groupId": "3458764660222619797",
+      "elementContext": "INTERNAL",
+      "modelContext": "TODO",
+      "context": "INTERNAL",
+      "slice": "slice: Item List",
+      "title": "screen",
+      "fields": [
+        {
+          "name": "description",
+          "type": "String",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        },
+        {
+          "name": "itemId",
+          "type": "UUID",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        },
+        {
+          "name": "listId",
+          "type": "String",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        }
+      ],
+      "type": "SCREEN",
+      "description": "",
+      "aggregate": "todo list",
+      "aggregateDependencies": [
+        "todo list"
+      ],
+      "dependencies": [
+        {
+          "id": "3458764660222619728",
+          "type": "INBOUND",
+          "title": "Items List",
+          "elementType": "READMODEL"
+        }
+      ],
+      "createsAggregate": false,
+      "triggers": [],
+      "sketched": true,
+      "prototype": {
+        "activeByDefault": false
+      }
+    }
+  ],
+  "screenImages": [],
+  "screenLayouts": [],
+  "processors": [],
+  "tables": [],
+  "specifications": [
+    {
+      "vertical": false,
+      "id": "3458764660227632353",
+      "sliceName": "<p>slice: Item List</p>",
+      "title": "spec: Item List - item added",
+      "given": [
+        {
+          "title": "Todo list created",
+          "tags": [],
+          "examples": [],
+          "id": "3458764660227632360",
+          "index": 0,
+          "specRow": -1,
+          "type": "SPEC_EVENT",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "example": "1"
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": "my list"
+            }
+          ],
+          "linkedId": "3458764660222619718"
+        },
+        {
+          "title": "Item added",
+          "tags": [],
+          "examples": [],
+          "id": "3458764660227632366",
+          "index": 1,
+          "specRow": -1,
+          "type": "SPEC_EVENT",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true,
+              "example": "1"
+            },
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            },
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": "2"
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": "my-list"
+            }
+          ],
+          "linkedId": "3458764660222619719"
+        }
+      ],
+      "when": [],
+      "then": [
+        {
+          "title": "Items List",
+          "tags": [],
+          "examples": [],
+          "id": "3458764660227632355",
+          "index": 0,
+          "specRow": -1,
+          "type": "SPEC_READMODEL",
+          "fields": [
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "example": "2"
+            },
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true,
+              "example": "1"
+            },
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": "my list"
+            }
+          ],
+          "linkedId": "3458764660222619728"
+        }
+      ],
+      "comments": [],
+      "linkedId": "3458764660222619714"
+    },
+    {
+      "vertical": false,
+      "id": "3458764660227790663",
+      "sliceName": "<p>slice: Item List</p>",
+      "title": "spec: Item List - with removed item",
+      "given": [
+        {
+          "title": "Todo list created",
+          "tags": [],
+          "id": "3458764660227790667",
+          "index": 0,
+          "specRow": -1,
+          "type": "SPEC_EVENT",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "example": ""
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            }
+          ],
+          "linkedId": "3458764660222619718"
+        },
+        {
+          "title": "Item added",
+          "tags": [],
+          "id": "3458764660227790671",
+          "index": 1,
+          "specRow": -1,
+          "type": "SPEC_EVENT",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true,
+              "example": ""
+            },
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            },
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            }
+          ],
+          "linkedId": "3458764660222619719"
+        },
+        {
+          "title": "Item closed",
+          "tags": [],
+          "id": "3458764660227790674",
+          "index": 2,
+          "specRow": -1,
+          "type": "SPEC_EVENT",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true,
+              "example": ""
+            },
+            {
+              "name": "itemId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            }
+          ],
+          "linkedId": "3458764660222619720"
+        }
+      ],
+      "when": [],
+      "then": [
+        {
+          "title": "Items List",
+          "tags": [],
+          "examples": [],
+          "id": "3458764660227790665",
+          "index": 0,
+          "specRow": -1,
+          "type": "SPEC_READMODEL",
+          "fields": [
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "example": ""
+            },
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true,
+              "example": ""
+            },
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            }
+          ],
+          "linkedId": "3458764660222619728"
+        }
+      ],
+      "comments": [],
+      "linkedId": "3458764660222619714"
+    },
+    {
+      "vertical": false,
+      "id": "3458764660227982202",
+      "sliceName": "<p>slice: Item List</p>",
+      "title": "spec: Item List - with deleted item",
+      "given": [
+        {
+          "title": "Todo list created",
+          "tags": [],
+          "id": "3458764660227982205",
+          "index": 0,
+          "specRow": -1,
+          "type": "SPEC_EVENT",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "example": ""
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            }
+          ],
+          "linkedId": "3458764660222619718"
+        },
+        {
+          "title": "Item added",
+          "tags": [],
+          "id": "3458764660227982208",
+          "index": 1,
+          "specRow": -1,
+          "type": "SPEC_EVENT",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true,
+              "example": ""
+            },
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            },
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            }
+          ],
+          "linkedId": "3458764660222619719"
+        },
+        {
+          "title": "Item deleted",
+          "tags": [],
+          "id": "3458764660227982209",
+          "index": 2,
+          "specRow": -1,
+          "type": "SPEC_EVENT",
+          "fields": [
+            {
+              "name": "listId",
+              "technicalAttribute": true,
+              "idAttribute": true,
+              "type": "String",
+              "cardinality": "Single",
+              "subfields": [],
+              "example": ""
+            },
+            {
+              "name": "itemId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            }
+          ],
+          "linkedId": "3458764660222619721"
+        }
+      ],
+      "when": [],
+      "then": [
+        {
+          "title": "Items List",
+          "tags": [],
+          "examples": [],
+          "id": "3458764660227982203",
+          "index": 0,
+          "specRow": -1,
+          "type": "SPEC_READMODEL",
+          "fields": [
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "example": ""
+            },
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true,
+              "example": ""
+            },
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "example": ""
+            }
+          ],
+          "linkedId": "3458764660222619728"
+        }
+      ],
+      "comments": [],
+      "linkedId": "3458764660222619714"
+    }
+  ],
+  "actors": [],
+  "aggregates": [
+    "todo list"
+  ]
+}

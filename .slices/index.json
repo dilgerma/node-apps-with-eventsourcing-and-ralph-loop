@@ -1,0 +1,52 @@
+{
+  "slices": [
+    {
+      "id": "3458764660222619717",
+      "slice": "slice: Create Todo List",
+      "index": 1,
+      "context": "TODO",
+      "folder": "createtodolist",
+      "status": "planned"
+    },
+    {
+      "id": "3458764660222619716",
+      "slice": "slice: todo list",
+      "index": 3,
+      "context": "TODO",
+      "folder": "todolist",
+      "status": "planned"
+    },
+    {
+      "id": "3458764660222619715",
+      "slice": "slice: Add Item",
+      "index": 5,
+      "context": "TODO",
+      "folder": "additem",
+      "status": "planned"
+    },
+    {
+      "id": "3458764660222619714",
+      "slice": "slice: Item List",
+      "index": 7,
+      "context": "TODO",
+      "folder": "itemlist",
+      "status": "planned"
+    },
+    {
+      "id": "3458764660222619713",
+      "slice": "slice: Close Item",
+      "index": 9,
+      "context": "TODO",
+      "folder": "closeitem",
+      "status": "planned"
+    },
+    {
+      "id": "3458764660222619712",
+      "slice": "slice: Delete Item",
+      "index": 11,
+      "context": "TODO",
+      "folder": "deleteitem",
+      "status": "planned"
+    }
+  ]
+}

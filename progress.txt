@@ -1,0 +1,60 @@
+## Codebase Patterns
+- AddItem: STATE_CHANGE slice - no validation needed (no duplicate checks), simple pass-through command to event
+- listId is the streamId (idAttribute: true on event) - pass listId as stream ID to CommandHandler
+- pre-existing build error in src/core/types.ts (missing react) - not our concern, tests pass fine
+- assertNotEmpty comes from ../../common/assertions (not ../../util/assertions as in template)
+- No requireRestaurantAccess middleware in this project - routes use requireUser directly
+- Event type names use mixed case exactly as defined in ContextEvents.ts (e.g., "Itemadded" not "ItemAdded")
+
+>>> Iteration 1
+
+## [2026-02-18] - Add Item (additem)
+
+- Implemented STATE_CHANGE slice for adding items to a todo list
+- Files changed:
+  - src/slices/additem/AddItemCommand.ts - command handler with decide/evolve
+  - src/slices/additem/AddItem.test.ts - 2 test specs passing
+  - src/slices/additem/routes.ts - POST /api/additem/:listId
+  - src/slices/additem/ui-prompt.md - UI integration guide
+  - src/slices/additem/.slice.json - slice metadata
+  - .slices/index.json - status updated to Done
+- **Learnings for future iterations:**
+  - Event name "Itemadded" is exact (mixed case) - matches ContextEvents.ts definition
+  - listId is the stream ID per idAttribute:true on the event
+  - No react dependency in project server-side - src/core/types.ts has pre-existing build error
+  - assertNotEmpty from ../../common/assertions (not ../../util/assertions like in template)
+  - No requireRestaurantAccess middleware exists - use requireUser directly
+---
+>>> Iteration 2
+
+## [2026-02-18] - Create Todo List (createtodolist)
+
+- Implemented STATE_CHANGE slice for creating a new todo list
+- Files changed:
+  - src/slices/createtodolist/CreateTodoListCommand.ts - command handler with decide/evolve
+  - src/slices/createtodolist/CreateTodoList.test.ts - 2 test specs passing
+  - src/slices/createtodolist/routes.ts - POST /api/createtodolist/:listId
+  - .slices/index.json - status updated to Done
+- **Learnings for future iterations:**
+  - Event name "Todolistcreated" (from ContextEvents.ts) - mixed case, not "TodoListCreated"
+  - Command fields: listId (idAttribute), name
+  - Event fields mirror command fields exactly
+  - State is empty Record<string, never> for simple pass-through slices
+---
+>>> Iteration 3
+
+## [2026-02-18] - Add Item (additem) - Specification Update
+
+- Extended STATE_CHANGE slice with "can only hold 3 items" constraint
+- Files changed:
+  - src/slices/additem/AddItemCommand.ts - added itemCount state, evolve tracking Itemadded, decide with 3-item limit
+  - src/slices/additem/AddItem.test.ts - added spec test for 3-item limit
+  - .slices/TODO/additem/slice.json - added specification for 3-item constraint
+  - config.json - synced with slice.json specification changes
+  - .slices/TODO/closeitem/slice.json - specification updates
+  - .slices/index.json - status updated to Done
+- **Learnings for future iterations:**
+  - When slice.json has specifications with SPEC_ERROR type, implement business rule validation in decide()
+  - State must evolve to track counts when specifications reference prior events as "given" context
+  - Specifications in JSON must have matching test code - each SPEC_ERROR needs a thenThrows() test
+---

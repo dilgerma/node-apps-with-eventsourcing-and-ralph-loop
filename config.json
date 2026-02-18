@@ -1,0 +1,1884 @@
+{
+  "slices": [
+    {
+      "id": "3458764660222619717",
+      "status": "Created",
+      "index": 1,
+      "title": "slice: Create Todo List",
+      "context": "TODO",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764660222619722",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Create Todo List",
+          "title": "Create Todo List",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619718",
+              "type": "OUTBOUND",
+              "title": "Todo list created",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764660222619741",
+              "type": "INBOUND",
+              "title": "screen",
+              "elementType": "SCREEN"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764660222619718",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Create Todo List",
+          "title": "Todo list created",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619724",
+              "type": "OUTBOUND",
+              "title": "todo list",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764660222619722",
+              "type": "INBOUND",
+              "title": "Create Todo List",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [
+        {
+          "id": "3458764660222619741",
+          "tags": [],
+          "groupId": "3458764660222619793",
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Create Todo List",
+          "title": "screen",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true
+            },
+            {
+              "name": "name",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "SCREEN",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619722",
+              "type": "OUTBOUND",
+              "title": "Create Todo List",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": true,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [],
+      "aggregates": [
+        "todo list"
+      ]
+    },
+    {
+      "id": "3458764660222619716",
+      "status": "Created",
+      "index": 3,
+      "title": "slice: todo list",
+      "context": "TODO",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [],
+      "readmodels": [
+        {
+          "id": "3458764660222619724",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: todo list",
+          "title": "todo list",
+          "fields": [
+            {
+              "name": "name",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true
+            },
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true
+            }
+          ],
+          "type": "READMODEL",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619744",
+              "type": "OUTBOUND",
+              "title": "screen",
+              "elementType": "SCREEN"
+            },
+            {
+              "id": "3458764660222619718",
+              "type": "INBOUND",
+              "title": "Todo list created",
+              "elementType": "EVENT"
+            }
+          ],
+          "listElement": true,
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screens": [
+        {
+          "id": "3458764660222619744",
+          "tags": [],
+          "groupId": "3458764660222619794",
+          "modelContext": "TODO",
+          "slice": "slice: todo list",
+          "title": "screen",
+          "fields": [],
+          "type": "SCREEN",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619724",
+              "type": "INBOUND",
+              "title": "todo list",
+              "elementType": "READMODEL"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": true,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [],
+      "aggregates": [
+        "todo list"
+      ]
+    },
+    {
+      "id": "3458764660222619715",
+      "status": "Planned",
+      "index": 5,
+      "title": "slice: Add Item",
+      "context": "TODO",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764660222619726",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Add Item",
+          "title": "Add Item",
+          "fields": [
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "technicalAttribute": true,
+              "idAttribute": false
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619719",
+              "type": "OUTBOUND",
+              "title": "Item added",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764660222619753",
+              "type": "INBOUND",
+              "title": "screen",
+              "elementType": "SCREEN"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764660222619719",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Add Item",
+          "title": "Item added",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true
+            },
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619728",
+              "type": "OUTBOUND",
+              "title": "Items List",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764660222619726",
+              "type": "INBOUND",
+              "title": "Add Item",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [
+        {
+          "id": "3458764660222619753",
+          "tags": [],
+          "groupId": "3458764660222619796",
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Add Item",
+          "title": "screen",
+          "fields": [
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "SCREEN",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619726",
+              "type": "OUTBOUND",
+              "title": "Add Item",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": true,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "vertical": false,
+          "id": "3458764660222619771",
+          "sliceName": "slice: Add Item",
+          "title": "spec: Add Item - can only hold 3 items",
+          "given": [
+            {
+              "title": "Item added",
+              "tags": [],
+              "id": "3458764660222619777",
+              "index": 3,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619719"
+            },
+            {
+              "title": "Item added",
+              "tags": [],
+              "id": "3458764660222619776",
+              "index": 2,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619719"
+            },
+            {
+              "title": "Item added",
+              "tags": [],
+              "id": "3458764660222619775",
+              "index": 1,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619719"
+            },
+            {
+              "title": "Todo list created",
+              "tags": [],
+              "id": "3458764660222619774",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619719"
+            }
+          ],
+          "when": [
+            {
+              "title": "Add Item",
+              "tags": [],
+              "id": "3458764660222619772",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_COMMAND",
+              "fields": [
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619726"
+            }
+          ],
+          "then": [
+            {
+              "title": "can only add 3 items",
+              "tags": [],
+              "id": "3458764660222619773",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_ERROR",
+              "fields": []
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764660222619715"
+        }
+      ],
+      "actors": [],
+      "aggregates": [
+        "todo list"
+      ]
+    },
+    {
+      "id": "3458764660222619714",
+      "status": "Created",
+      "index": 7,
+      "title": "slice: Item List",
+      "context": "TODO",
+      "sliceType": "STATE_VIEW",
+      "commands": [],
+      "events": [],
+      "readmodels": [
+        {
+          "id": "3458764660222619728",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Item List",
+          "title": "Items List",
+          "fields": [
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true
+            },
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true
+            },
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "READMODEL",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619758",
+              "type": "OUTBOUND",
+              "title": "screen",
+              "elementType": "SCREEN"
+            },
+            {
+              "id": "3458764660222619721",
+              "type": "INBOUND",
+              "title": "Item deleted",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764660222619720",
+              "type": "INBOUND",
+              "title": "Item closed",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764660222619719",
+              "type": "INBOUND",
+              "title": "Item added",
+              "elementType": "EVENT"
+            }
+          ],
+          "listElement": true,
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screens": [
+        {
+          "id": "3458764660222619758",
+          "tags": [],
+          "groupId": "3458764660222619797",
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Item List",
+          "title": "screen",
+          "fields": [
+            {
+              "name": "description",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "itemId",
+              "type": "UUID",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            },
+            {
+              "name": "title",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "SCREEN",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619728",
+              "type": "INBOUND",
+              "title": "Items List",
+              "elementType": "READMODEL"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": true,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "vertical": false,
+          "id": "3458764660227632353",
+          "sliceName": "<p>slice: Item List</p>",
+          "title": "spec: Item List - item added",
+          "given": [
+            {
+              "title": "Todo list created",
+              "tags": [],
+              "examples": [],
+              "id": "3458764660227632360",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "example": "1"
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": "my list"
+                }
+              ],
+              "linkedId": "3458764660222619718"
+            },
+            {
+              "title": "Item added",
+              "tags": [],
+              "examples": [],
+              "id": "3458764660227632366",
+              "index": 1,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": "1"
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": "2"
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": "my-list"
+                }
+              ],
+              "linkedId": "3458764660222619719"
+            }
+          ],
+          "when": [],
+          "then": [
+            {
+              "title": "Items List",
+              "tags": [],
+              "examples": [],
+              "id": "3458764660227632355",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_READMODEL",
+              "fields": [
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "example": "2"
+                },
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": "1"
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": "my list"
+                }
+              ],
+              "linkedId": "3458764660222619728"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764660222619714"
+        },
+        {
+          "vertical": false,
+          "id": "3458764660227790663",
+          "sliceName": "<p>slice: Item List</p>",
+          "title": "spec: Item List - with removed item",
+          "given": [
+            {
+              "title": "Todo list created",
+              "tags": [],
+              "id": "3458764660227790667",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619718"
+            },
+            {
+              "title": "Item added",
+              "tags": [],
+              "id": "3458764660227790671",
+              "index": 1,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619719"
+            },
+            {
+              "title": "Item closed",
+              "tags": [],
+              "id": "3458764660227790674",
+              "index": 2,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619720"
+            }
+          ],
+          "when": [],
+          "then": [
+            {
+              "title": "Items List",
+              "tags": [],
+              "examples": [],
+              "id": "3458764660227790665",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_READMODEL",
+              "fields": [
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619728"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764660222619714"
+        },
+        {
+          "vertical": false,
+          "id": "3458764660227982202",
+          "sliceName": "<p>slice: Item List</p>",
+          "title": "spec: Item List - with deleted item",
+          "given": [
+            {
+              "title": "Todo list created",
+              "tags": [],
+              "id": "3458764660227982205",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619718"
+            },
+            {
+              "title": "Item added",
+              "tags": [],
+              "id": "3458764660227982208",
+              "index": 1,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619719"
+            },
+            {
+              "title": "Item deleted",
+              "tags": [],
+              "id": "3458764660227982209",
+              "index": 2,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "technicalAttribute": true,
+                  "idAttribute": true,
+                  "type": "String",
+                  "cardinality": "Single",
+                  "subfields": [],
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619721"
+            }
+          ],
+          "when": [],
+          "then": [
+            {
+              "title": "Items List",
+              "tags": [],
+              "examples": [],
+              "id": "3458764660227982203",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_READMODEL",
+              "fields": [
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619728"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764660222619714"
+        }
+      ],
+      "actors": [],
+      "aggregates": [
+        "todo list"
+      ]
+    },
+    {
+      "id": "3458764660222619713",
+      "status": "Created",
+      "index": 9,
+      "title": "slice: Close Item",
+      "context": "TODO",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764660222619730",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Close Item",
+          "title": "Close Item",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true
+            },
+            {
+              "name": "itemId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619720",
+              "type": "OUTBOUND",
+              "title": "Item closed",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764660222619762",
+              "type": "INBOUND",
+              "title": "screen",
+              "elementType": "SCREEN"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764660222619720",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Close Item",
+          "title": "Item closed",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true
+            },
+            {
+              "name": "itemId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619728",
+              "type": "OUTBOUND",
+              "title": "Items List",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764660222619730",
+              "type": "INBOUND",
+              "title": "Close Item",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [
+        {
+          "id": "3458764660222619762",
+          "tags": [],
+          "groupId": "3458764660222619798",
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Close Item",
+          "title": "screen",
+          "fields": [
+            {
+              "name": "listId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true,
+              "technicalAttribute": true
+            },
+            {
+              "name": "itemId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "SCREEN",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619730",
+              "type": "OUTBOUND",
+              "title": "Close Item",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": true,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [
+        {
+          "vertical": false,
+          "id": "3458764660222619787",
+          "sliceName": "<p>slice: Close Item</p>",
+          "title": "spec: Close Item - scenario",
+          "given": [
+            {
+              "title": "Todo list created",
+              "tags": [],
+              "id": "3458764660222619790",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619718"
+            }
+          ],
+          "when": [
+            {
+              "title": "Close Item",
+              "tags": [],
+              "id": "3458764660222619788",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_COMMAND",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619730"
+            }
+          ],
+          "then": [
+            {
+              "title": "can´t close an item not added",
+              "tags": [],
+              "id": "3458764660222619789",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_ERROR",
+              "fields": []
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764660222619713"
+        },
+        {
+          "vertical": false,
+          "id": "3458764660222619781",
+          "sliceName": "<p>slice: Close Item</p>",
+          "title": "spec: Create Todo List - scenario",
+          "given": [
+            {
+              "title": "Item added",
+              "tags": [],
+              "id": "3458764660222619785",
+              "index": 1,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "description",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "UUID",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                },
+                {
+                  "name": "title",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619719"
+            },
+            {
+              "title": "Todo list created",
+              "tags": [],
+              "id": "3458764660222619784",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "name",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619718"
+            }
+          ],
+          "when": [
+            {
+              "title": "Close Item",
+              "tags": [],
+              "id": "3458764660222619782",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_COMMAND",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619730"
+            }
+          ],
+          "then": [
+            {
+              "title": "Item closed",
+              "tags": [],
+              "id": "3458764660222619783",
+              "index": 0,
+              "specRow": -1,
+              "type": "SPEC_EVENT",
+              "fields": [
+                {
+                  "name": "listId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "idAttribute": true,
+                  "technicalAttribute": true,
+                  "example": ""
+                },
+                {
+                  "name": "itemId",
+                  "type": "String",
+                  "subfields": [],
+                  "cardinality": "Single",
+                  "example": ""
+                }
+              ],
+              "linkedId": "3458764660222619720"
+            }
+          ],
+          "comments": [],
+          "linkedId": "3458764660222619713"
+        }
+      ],
+      "actors": [],
+      "aggregates": [
+        "todo list"
+      ]
+    },
+    {
+      "id": "3458764660222619712",
+      "status": "Created",
+      "index": 11,
+      "title": "slice: Delete Item",
+      "context": "TODO",
+      "sliceType": "STATE_CHANGE",
+      "commands": [
+        {
+          "id": "3458764660222619734",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Delete Item",
+          "title": "Delete Item",
+          "fields": [
+            {
+              "name": "itemId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": true
+            },
+            {
+              "name": "listId",
+              "technicalAttribute": true,
+              "type": "String",
+              "cardinality": "Single",
+              "subfields": [],
+              "idAttribute": false
+            }
+          ],
+          "type": "COMMAND",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619721",
+              "type": "OUTBOUND",
+              "title": "Item deleted",
+              "elementType": "EVENT"
+            },
+            {
+              "id": "3458764660222619766",
+              "type": "INBOUND",
+              "title": "screen",
+              "elementType": "SCREEN"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "3458764660222619721",
+          "tags": [],
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Delete Item",
+          "title": "Item deleted",
+          "fields": [
+            {
+              "name": "listId",
+              "technicalAttribute": true,
+              "idAttribute": true,
+              "type": "String",
+              "cardinality": "Single",
+              "subfields": []
+            },
+            {
+              "name": "itemId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "EVENT",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619728",
+              "type": "OUTBOUND",
+              "title": "Items List",
+              "elementType": "READMODEL"
+            },
+            {
+              "id": "3458764660222619734",
+              "type": "INBOUND",
+              "title": "Delete Item",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": false,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "readmodels": [],
+      "screens": [
+        {
+          "id": "3458764660222619766",
+          "tags": [],
+          "groupId": "3458764660222619799",
+          "elementContext": "INTERNAL",
+          "modelContext": "TODO",
+          "context": "INTERNAL",
+          "slice": "slice: Delete Item",
+          "title": "screen",
+          "fields": [
+            {
+              "name": "itemId",
+              "type": "String",
+              "subfields": [],
+              "cardinality": "Single",
+              "idAttribute": false
+            }
+          ],
+          "type": "SCREEN",
+          "description": "",
+          "aggregate": "todo list",
+          "aggregateDependencies": [
+            "todo list"
+          ],
+          "dependencies": [
+            {
+              "id": "3458764660222619734",
+              "type": "OUTBOUND",
+              "title": "Delete Item",
+              "elementType": "COMMAND"
+            }
+          ],
+          "createsAggregate": false,
+          "triggers": [],
+          "sketched": true,
+          "prototype": {
+            "activeByDefault": false
+          }
+        }
+      ],
+      "screenImages": [],
+      "screenLayouts": [],
+      "processors": [],
+      "tables": [],
+      "specifications": [],
+      "actors": [],
+      "aggregates": [
+        "todo list"
+      ]
+    }
+  ],
+  "flows": [],
+  "aggregates": [
+    {
+      "id": "3458764660223937534",
+      "title": "todo list",
+      "fields": [],
+      "type": "AGGREGATE"
+    }
+  ],
+  "actors": [],
+  "context": "TODO",
+  "codeGen": {
+    "application": "Context"
+  },
+  "boardId": "uXjVG-rAcdI=",
+  "sliceGroups": [],
+  "sliceImages": [],
+  "sliceLayouts": []
+}

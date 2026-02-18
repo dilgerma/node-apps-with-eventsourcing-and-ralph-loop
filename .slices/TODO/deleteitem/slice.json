@@ -1,0 +1,166 @@
+{
+  "id": "3458764660222619712",
+  "status": "Created",
+  "title": "slice: Delete Item",
+  "context": "TODO",
+  "sliceType": "STATE_CHANGE",
+  "commands": [
+    {
+      "id": "3458764660222619734",
+      "tags": [],
+      "elementContext": "INTERNAL",
+      "modelContext": "TODO",
+      "context": "INTERNAL",
+      "slice": "slice: Delete Item",
+      "title": "Delete Item",
+      "fields": [
+        {
+          "name": "itemId",
+          "type": "String",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": true
+        },
+        {
+          "name": "listId",
+          "technicalAttribute": true,
+          "type": "String",
+          "cardinality": "Single",
+          "subfields": [],
+          "idAttribute": false
+        }
+      ],
+      "type": "COMMAND",
+      "description": "",
+      "aggregate": "todo list",
+      "aggregateDependencies": [
+        "todo list"
+      ],
+      "dependencies": [
+        {
+          "id": "3458764660222619721",
+          "type": "OUTBOUND",
+          "title": "Item deleted",
+          "elementType": "EVENT"
+        },
+        {
+          "id": "3458764660222619766",
+          "type": "INBOUND",
+          "title": "screen",
+          "elementType": "SCREEN"
+        }
+      ],
+      "createsAggregate": false,
+      "triggers": [],
+      "sketched": false,
+      "prototype": {
+        "activeByDefault": false
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "3458764660222619721",
+      "tags": [],
+      "elementContext": "INTERNAL",
+      "modelContext": "TODO",
+      "context": "INTERNAL",
+      "slice": "slice: Delete Item",
+      "title": "Item deleted",
+      "fields": [
+        {
+          "name": "listId",
+          "technicalAttribute": true,
+          "idAttribute": true,
+          "type": "String",
+          "cardinality": "Single",
+          "subfields": []
+        },
+        {
+          "name": "itemId",
+          "type": "String",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        }
+      ],
+      "type": "EVENT",
+      "description": "",
+      "aggregate": "todo list",
+      "aggregateDependencies": [
+        "todo list"
+      ],
+      "dependencies": [
+        {
+          "id": "3458764660222619728",
+          "type": "OUTBOUND",
+          "title": "Items List",
+          "elementType": "READMODEL"
+        },
+        {
+          "id": "3458764660222619734",
+          "type": "INBOUND",
+          "title": "Delete Item",
+          "elementType": "COMMAND"
+        }
+      ],
+      "createsAggregate": false,
+      "triggers": [],
+      "sketched": false,
+      "prototype": {
+        "activeByDefault": false
+      }
+    }
+  ],
+  "readmodels": [],
+  "screens": [
+    {
+      "id": "3458764660222619766",
+      "tags": [],
+      "groupId": "3458764660222619799",
+      "elementContext": "INTERNAL",
+      "modelContext": "TODO",
+      "context": "INTERNAL",
+      "slice": "slice: Delete Item",
+      "title": "screen",
+      "fields": [
+        {
+          "name": "itemId",
+          "type": "String",
+          "subfields": [],
+          "cardinality": "Single",
+          "idAttribute": false
+        }
+      ],
+      "type": "SCREEN",
+      "description": "",
+      "aggregate": "todo list",
+      "aggregateDependencies": [
+        "todo list"
+      ],
+      "dependencies": [
+        {
+          "id": "3458764660222619734",
+          "type": "OUTBOUND",
+          "title": "Delete Item",
+          "elementType": "COMMAND"
+        }
+      ],
+      "createsAggregate": false,
+      "triggers": [],
+      "sketched": true,
+      "prototype": {
+        "activeByDefault": false
+      }
+    }
+  ],
+  "screenImages": [],
+  "screenLayouts": [],
+  "processors": [],
+  "tables": [],
+  "specifications": [],
+  "actors": [],
+  "aggregates": [
+    "todo list"
+  ]
+}
